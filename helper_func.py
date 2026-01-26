@@ -7,20 +7,16 @@ from pyrogram import enums
 from datetime import datetime, timedelta
 from pyrogram import Client
 from pyrogram.errors import UserNotParticipant, ChatAdminRequired
-from plugins.funct_manage import remove_from_db
-
-from database.database import services_data
-
+from plugins.funct_manage import remove_expired_subscriptions
 
 IST = pytz.timezone("Asia/Kolkata")
-
 
 async def check_subs_dtl(self):
     print(f"5 mins Checking Function is Starting.")
     while True:
         await asyncio.sleep(300)
         try:
-            await remove_from_db(self)
+            await remove_expired_subscriptions()
             print(f"5 mins Checking Function Completed and Starting Next Cycle.")
         except Exception as e:
             print(f"Error checking subscriptions: {str(e)}")
